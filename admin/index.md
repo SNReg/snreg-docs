@@ -45,6 +45,8 @@ Every change and every login (successful or not) is recorded in the audit log wi
 
 A device's page shows its hardware, OS, inventory (disks, network, packages), groups, policy compliance, events (programs run, kernel modules loaded, USB devices) and jobs.
 
+**Hardware identity.** A device with a TPM 2.0 chip is tied to it at enrollment (the device page shows *TPM* and when it last proved it). Reinstalling the same machine brings it back as the same device, still approved. Enrolling with this machine's hardware IDs but a different TPM, or none, is refused and shows up in the audit log as `device.enroll_failed` (`tpm_mismatch`). Each time the agent connects, it signs a challenge with its TPM. If that fails, the device goes back to *pending* (`device.attestation_failed`): check the machine before approving it again. A device without a TPM goes back to *pending* whenever it re-enrolls. To move a device to new hardware, retire it and enroll the new machine. See [ADR 0011](../adr/0011-tpm-device-identity).
+
 **Device groups** are ordinary groups. Put devices in groups on the device page (or automatically, through the enrollment token); policies target groups.
 
 ## Assets
