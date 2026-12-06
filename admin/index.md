@@ -47,6 +47,8 @@ A device's page shows its hardware, OS, inventory (disks, network, packages), gr
 
 **Hardware identity.** A device with a TPM 2.0 chip is tied to it at enrollment (the device page shows *TPM* and when it last proved it). Reinstalling the same machine brings it back as the same device, still approved. Enrolling with this machine's hardware IDs but a different TPM, or none, is refused and shows up in the audit log as `device.enroll_failed` (`tpm_mismatch`). Each time the agent connects, it signs a challenge with its TPM. If that fails, the device goes back to *pending* (`device.attestation_failed`): check the machine before approving it again. A device without a TPM goes back to *pending* whenever it re-enrolls. To move a device to new hardware, retire it and enroll the new machine. See [ADR 0011](../adr/0011-tpm-device-identity).
 
+**Genuine TPMs.** When the TPM's manufacturer certificate checks out, the device page shows who made it, for example *TPM (genuine: Infineon OPTIGA(TM) RSA Manufacturing CA 003)*. Tick **Only devices with a genuine TPM 2.0** on an enrollment token to refuse everything else: VMs without a trusted virtual TPM, old hardware, and anything that only claims to have a TPM. Some laptops with Intel or AMD firmware TPMs keep their certificate online rather than in the chip; they can't use such tokens yet. See [ADR 0013](../adr/0013-genuine-tpm).
+
 **Device groups** are ordinary groups. Put devices in groups on the device page (or automatically, through the enrollment token); policies target groups.
 
 ## Assets

@@ -56,6 +56,7 @@ The server reads `/etc/snreg/server.toml` (set `SNREG_CONFIG` to use another pat
 | `wg.subnet` | `SNREG_WG_SUBNET` | `10.77.0.0/16` |
 | `wg.endpoint` | `SNREG_WG_ENDPOINT` | `public_url`'s host + `listen_port` |
 | `retention.device_events_days` | `SNREG_RETENTION_DEVICE_EVENTS_DAYS` | `30` |
+| `tpm.ca_dir` | `SNREG_TPM_CA_DIR` | `/usr/share/snreg/tpm-ca` (TPM manufacturer CAs, see below) |
 
 Every key follows the same rule: `SNREG_<KEY>` at the top level, `SNREG_<SECTION>_<KEY>` inside a section.
 
@@ -74,5 +75,7 @@ listen_port = 51820
 ```
 
 The server creates the `snreg0` WireGuard interface itself, so it needs `CAP_NET_ADMIN` (granted by the systemd unit and the Compose file). Without kernel WireGuard it uses a built-in userspace implementation. Devices need UDP `wg.listen_port` reachable. The agent API listens only on `10.77.0.1:8080` inside the tunnel.
+
+The packages and the container image ship the TPM manufacturer CAs (Microsoft's TrustedTpm.cab) in `tpm.ca_dir`. With them, devices prove their TPM is genuine, which tokens set to **Only devices with a genuine TPM** require (ADR 0013). Refresh them with `packaging/fetch-tpm-ca.sh` from the server repository (needs `curl` and `bsdtar` or `cabextract`), then restart the server. To accept VMs with virtual TPMs on such tokens, add your hypervisor's EK CA certificate to the same directory.
 
 Logs are JSON on stdout. Set `RUST_LOG` (e.g. `RUST_LOG=debug`) to change the level; the default is `info`.
