@@ -15,3 +15,4 @@ ADRs are append-only. To change a decision, write a new ADR that supersedes the 
 | [0009](./0009-mobile-p6-choices) | Mobile app choices (P6) | Accepted |
 | [0010](./0010-deployment-p7-choices) | Zero-touch ISO and deployment choices (P7) | Accepted |
 | [0011](./0011-tpm-device-identity) | TPM-bound device identity | Accepted |
+| [0012](./0012-lua-sandbox-hardening) | Lua sandbox hardening | Accepted |
