@@ -26,7 +26,7 @@ To install new machines with no manual steps, use a [zero-touch ISO](./zero-touc
 
 The token is a secret: anyone holding it can enroll devices until it expires or is used up. Revoke it from the same page.
 
-Enrolling the same hardware again (for example after reinstalling) keeps the device's ID and address and replaces its tunnel key. **Retire** revokes the tunnel; the agent then removes its enrollment and stops.
+Enrolling the same machine again (for example after reinstalling) keeps the device's ID and address and replaces its tunnel key. With a TPM 2.0, the device stays approved, and its tunnel key is sealed to the TPM. Without one, it waits for approval again (ADR 0011). For VMs, give them a virtual TPM: libvirt `<tpm model='tpm-crb'><backend type='emulator' version='2.0'/></tpm>`, or Proxmox *Add → TPM State*. **Retire** revokes the tunnel; the agent then removes its enrollment and stops.
 
 ## Who can log in
 
