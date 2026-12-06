@@ -19,6 +19,7 @@ Building P1 (spec §6.1) needed answers the spec doesn't give. Each is the simpl
 9. **Offline login is password-only in P1.** `offline_bundle` (TOTP offline) depends on the `offline_require_totp` policy, which arrives with policies in P2.
 10. **PAM and local accounts.** `pam_snreg` never asks agentd about a name present in `/etc/passwd`, and returns `PAM_USER_UNKNOWN`. That is what keeps root working when agentd is down (ID-5). If agentd can't be reached for any other name, it returns `PAM_AUTH_ERR`.
 11. **Login rate limiting** counts failures in process memory (5 per username, 20 per IP, 15 min). Behind a reverse proxy every client has the proxy's IP; a trusted-proxy setting can come when someone needs it.
+    *Amended 2026-12-06:* the per-IP limit is gone. SNReg starts as a hosted MSP service, so a client's whole office signs in from one router address, and 20 failures from anyone locked out everyone, even with the right password. Lockout is per account only (5 in 15 min, on every sign-in path), admins can lift it (`POST /users/{id}/unlock`), and the locking failure is audited as `auth.locked_out`. Enrollment still counts per source IP; it used to share one global counter, so 5 bad enrollments from anywhere blocked all enrollment.
 
 ## Consequences
 
