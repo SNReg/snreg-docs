@@ -9,6 +9,7 @@
 - **Import from CSV**: a header row with `username,display_name` and optionally `email,password,shell,home`. If any row is invalid nothing is imported, and the error names the row.
 - **Disable user** ends their web sessions, deletes their API tokens, and removes them from every device at the next sync. Users are never deleted, so the audit trail stays intact.
 - **Reset two-factor** removes their authenticator and recovery codes, for a lost phone. They set it up again on next login if a group requires it.
+- **Unlock sign-in**: after 5 failed sign-ins in 15 minutes (wrong password or two-factor code, on the web, CLI, mobile app or a device) the account is locked for 15 minutes. The lock is per account, so other people at the same office keep working. Unlock lifts it early, for example when the failures came from a stale saved password. Lockouts show in the audit log as `auth.locked_out`, unlocks as `user.unlock`.
 
 ## Groups and roles
 
