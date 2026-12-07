@@ -4,7 +4,7 @@
 
 **Users** lists everyone. Search matches username and display name.
 
-- **New user**: username (lowercase POSIX name, e.g. `alice`), display name, optional email and initial password. Each user gets a UID from 100000 up, primary group 100 (`users`), shell `/bin/bash` and home `/home/<username>`; change shell and home on the user's page.
+- **New user**: username (lowercase POSIX name, e.g. `alice`), display name, optional email and initial password. Each user gets a UID from 100000 up, primary group 100 (`users`), shell `/bin/bash` and home `/home/<username>`; change shell and home on the user's page. Devices create a home on first login only directly inside `/home` (or the `home_roots` set in `/etc/snreg/agent.toml`).
 - **Passwords** need 12+ characters and can't be a well-known common password.
 - **Import from CSV**: a header row with `username,display_name` and optionally `email,password,shell,home`. If any row is invalid nothing is imported, and the error names the row.
 - **Disable user** ends their web sessions, deletes their API tokens, and removes them from every device at the next sync. Users are never deleted, so the audit trail stays intact.
@@ -69,7 +69,7 @@ The `asset_manager` role can change assets. `auditor` can view and export them. 
 
 | Kind | What it does |
 |---|---|
-| `login_access` | which user groups may log in on the targeted devices, and offline-login rules (`offline_ttl_hours`, `offline_require_totp`) |
+| `login_access` | which user groups may log in on the targeted devices, and offline-login rules (`offline_ttl_hours`, `offline_require_totp`). After 10 wrong offline attempts in a row, offline login stops for that user until they log in online again |
 | `sudo` | gives user groups sudo through `/etc/sudoers.d/snreg` (checked with `visudo` first) |
 | `package_ensure` | packages present or absent (apt, dnf or pacman) |
 | `service_state` | a systemd unit enabled/disabled and started/stopped |
