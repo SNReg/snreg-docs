@@ -18,3 +18,4 @@ ADRs are append-only. To change a decision, write a new ADR that supersedes the 
 | [0012](./0012-lua-sandbox-hardening) | Lua sandbox hardening | Accepted |
 | [0013](./0013-genuine-tpm) | Proving a TPM is genuine | Accepted |
 | [0014](./0014-agent-login-hardening) | Agent login and home directory hardening | Accepted |
+| [0015](./0015-lua-only-signing-keys) | Lua-only signing keys | Accepted |
