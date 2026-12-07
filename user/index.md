@@ -28,7 +28,7 @@ If the device can't reach the SNReg server, you can still log in with your passw
 
 Enter your server's `https` address, then sign in with your username, password and two-factor code. The app keeps its own API token, which you can see and revoke under **My account**.
 
-- **Scan** opens the asset on a QR or barcode label, where you can change its status, location and assignee.
+- **Scan** opens the asset on a QR or barcode label, where you can change its status, location and assignee (type their username).
 - **Audit** lists open audits. Pick one and scan each item. You'll feel a buzz for each scan. Scans work offline and sync by themselves when you're back online.
 - **Not accepted** in an audit lists scans the server refused, such as an unknown tag or an audit that has closed.
 - **Tickets** shows your queue, where you can read tickets and add comments or internal notes.
