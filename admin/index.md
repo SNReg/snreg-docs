@@ -80,7 +80,7 @@ Changes reach online devices within seconds. Each device reports whether it comp
 
 ## Scripts and jobs
 
-Scripts are Lua (sandboxed: no shell, no network, read-only access to system information) or Bash (runs as root). Devices run only scripts signed by a key they trust. Scripts saved in the console are signed with the server's key, which every device trusts from enrollment. To use scripts signed elsewhere (for example the SNReg script library), paste the minisign signature, and add the signer's public key to `/etc/snreg/trusted_keys/` on the devices.
+Scripts are Lua (sandboxed: no shell, no network, read-only access to system information) or Bash (runs as root). Devices run only scripts signed by a key they trust. Scripts saved in the console are signed with the server's key, which every device trusts from enrollment. To use scripts signed elsewhere (for example the SNReg script library), paste the minisign signature, and add the signer's public key to `/etc/snreg/trusted_keys/` on the devices. Name the key file `<name>.lua.pub` to trust it with Lua scripts only: devices refuse Bash signed by that key. Do this for any key you wouldn't trust with root, including the script library's.
 
 **Run** a script on one device or on every device in a group. Results (status, output, the data the script returned) show under Jobs and on each device's page.
 
