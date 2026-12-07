@@ -63,7 +63,7 @@ If you edit a computer's serial, manufacturer, model or holder, SNReg keeps your
 
 **Audits**: under **Assets → Audits**, start an audit for a location and scan what's there. A USB scanner works in the scan box. The report lists what was **found**, what's **missing** (recorded here, not scanned) and what's **misplaced** (scanned here, recorded elsewhere). One button moves all misplaced assets to where they were scanned.
 
-The `asset_manager` role can change assets. `auditor` can view and export them. Other users see only assets assigned to them or owned by their groups, without costs.
+The `asset_manager` role can change assets. `auditor` can view and export them. Other users see only assets assigned to them or owned by their groups, without costs. The assignee is entered as a username (a user ID also works).
 
 ## Policies
 
