@@ -69,7 +69,7 @@ The `asset_manager` role can change assets. `auditor` can view and export them. 
 
 | Kind | What it does |
 |---|---|
-| `login_access` | which user groups may log in on the targeted devices, and offline-login rules (`offline_ttl_hours`, `offline_require_totp`). After 10 wrong offline attempts in a row, offline login stops for that user until they log in online again |
+| `login_access` | which user groups may log in on the targeted devices, and offline-login rules (`offline_ttl_hours`, `offline_require_totp`). After 10 wrong offline attempts in a row, offline login stops for that user until they log in online again. Screen lockers work: a locked session may check only its own user's password, and waits 2 s after a wrong one |
 | `sudo` | gives user groups sudo through `/etc/sudoers.d/snreg` (checked with `visudo` first) |
 | `package_ensure` | packages present or absent (apt, dnf or pacman) |
 | `service_state` | a systemd unit enabled/disabled and started/stopped |
