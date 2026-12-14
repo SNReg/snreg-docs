@@ -77,6 +77,7 @@ The `asset_manager` role can change assets. `auditor` can view and export them. 
 | `service_state` | a systemd unit enabled/disabled and started/stopped |
 | `file_content` | a file's exact content, mode and owner, under `/etc/`, `/usr/local/` or `/opt/` (security-sensitive files like PAM, sudoers and SNReg's own keys are refused) |
 | `usb_storage` | `allow`, `log` or `block` USB mass storage |
+| `script` | runs a Lua detect script every `interval_minutes` (default 60). If it fails and the policy names a `remediate_script_id`, the device runs that fix (Bash runs as root) and checks again. The device page shows the result and the script's message. Both scripts must be signed by a key the device trusts |
 
 Changes reach online devices within seconds. Each device reports whether it complies. Removing a user from a group removes their login on every device within a minute.
 

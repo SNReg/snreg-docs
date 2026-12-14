@@ -21,3 +21,4 @@ ADRs are append-only. To change a decision, write a new ADR that supersedes the 
 | [0015](./0015-lua-only-signing-keys) | Lua-only signing keys | Accepted |
 | [0016](./0016-screen-locker-pam) | Screen lockers can check the user's own password | Accepted |
 | [0017](./0017-wg-key-rotation) | WireGuard key rotation | Accepted |
+| [0018](./0018-script-policies) | Script policies | Accepted |
