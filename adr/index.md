@@ -22,3 +22,4 @@ ADRs are append-only. To change a decision, write a new ADR that supersedes the 
 | [0016](./0016-screen-locker-pam) | Screen lockers can check the user's own password | Accepted |
 | [0017](./0017-wg-key-rotation) | WireGuard key rotation | Accepted |
 | [0018](./0018-script-policies) | Script policies | Accepted |
+| [0019](./0019-notification-email) | Notification email | Accepted |
