@@ -57,8 +57,15 @@ The server reads `/etc/snreg/server.toml` (set `SNREG_CONFIG` to use another pat
 | `wg.endpoint` | `SNREG_WG_ENDPOINT` | `public_url`'s host + `listen_port` |
 | `retention.device_events_days` | `SNREG_RETENTION_DEVICE_EVENTS_DAYS` | `30` |
 | `tpm.ca_dir` | `SNREG_TPM_CA_DIR` | `/usr/share/snreg/tpm-ca` (TPM manufacturer CAs, see below) |
+| `smtp.host` | `SNREG_SMTP_HOST` | unset = no email; notifications stay in-app |
+| `smtp.port` | `SNREG_SMTP_PORT` | `587` |
+| `smtp.security` | `SNREG_SMTP_SECURITY` | `starttls`; or `tls` (port 465), or `none` (a relay on the same host or network only) |
+| `smtp.username`, `smtp.password` | `SNREG_SMTP_USERNAME`, `SNREG_SMTP_PASSWORD` | unset = no login. Put the password in the environment or a systemd credential, not in the file |
+| `smtp.from` | `SNREG_SMTP_FROM` | required with a host, e.g. `SNReg <snreg@example.org>` |
 
 Every key follows the same rule: `SNREG_<KEY>` at the top level, `SNREG_<SECTION>_<KEY>` inside a section.
+
+**Email.** With `smtp.host` set, every in-app notification (new ticket in your queue, assigned to you, status change, reply, @mention) is also emailed to users who have an email address on their account. The mail has the notification text and a link to the ticket. It never contains comment text. If the mail server is down, mail waits and goes out when it's back, but anything older than a day is dropped. A wrong `[smtp]` setting stops the server from starting, with a message saying which one. Mail goes only to the host you configure, so this works in air-gapped mode with an internal relay.
 
 ```toml
 public_url = "https://snreg.example.org:8443"
