@@ -121,7 +121,7 @@ The home page shows device status counts, open tickets by queue and assets by st
 Open **Customize** and pick a record type (asset, device, user, group or ticket).
 
 - **Fields** add custom data without a redeploy. A field can be required, limited to certain asset kinds, or restricted to certain roles. Deleting a field also deletes its values from every record.
-- **List views** choose the columns, sort and saved filters for the Assets list. A view can be shared with everyone or kept for yourself.
+- **List views** choose the columns, sort and saved filters for the Assets, Devices, Users and Tickets lists. Pick one with **View** above the list. A view can be shared with everyone or kept for yourself. Custom columns show only the fields you're allowed to see. On Devices, Users and Tickets, saved filters apply to the rows on the current page (up to 200), so add a search too on very large lists. Groups have no list views.
 - **Detail layout** groups custom fields into titled sections across one to three columns. Write one section per line, like `Finance: cost_center, budget_code`.
 - **Export and import** moves fields, shared views and layouts between installs as a JSON file.
 
