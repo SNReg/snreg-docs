@@ -39,3 +39,5 @@ A device lets SNReg users log in only if a **login_access** policy targets one o
 ## Packages
 
 The `.deb` uses `pam-auth-update`. The `.rpm` and Arch packages add three lines to the top of `/etc/pam.d/system-auth` and `password-auth`; on Fedora, run `/usr/lib/snreg/configure.sh install` again after any `authselect select`. Removing the package removes the lines first.
+
+**SELinux (Fedora, RHEL).** The `.rpm` also loads a small SELinux module, `snreg`. It lets confined services use the agent: `sshd` and other login programs can check SNReg passwords, cron can run SNReg users' jobs, and services such as `auditd` and `systemd-userdbd` can look up SNReg users. Check it with `semodule -l | grep snreg` and `ls -Z /run/snreg`: the two sockets should show `snreg_nss_sock_t` and `snreg_pam_sock_t`. If you install the module again by hand (`semodule -i /usr/share/selinux/packages/snreg-agent/snreg.cil`), restart `snreg-agentd` afterwards so its sockets get the labels.
